@@ -6,6 +6,8 @@ void init(struct BoardState board)
 {
 	setlocale(LC_ALL, "");
 	initscr();
+	curs_set(0);
+	color_init();
 	return;
 }
 
@@ -14,16 +16,10 @@ void terminate()
 	endwin();
 }
 
-void draw()
+void draw(struct BoardState board)
 {
 	erase();
-
-	for (int i = 0; i < BOARD_SIZE; i++) {
-		for (int j = 0; j < BOARD_SIZE; j++) {
-			mvaddstr(i, j, "♟");
-		}
-	}
-
+	draw_board(board);
 	refresh();
 	return;
 }
@@ -35,7 +31,7 @@ int main()
 	init(board);
 
 	while (1) {
-		draw();
+		draw(board);
 		int ch = getch();
 		if (ch == 'q') break;
 	}

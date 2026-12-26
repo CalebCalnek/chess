@@ -30,5 +30,9 @@ struct BoardState {
 	struct Piece *piece_list[MAX_PIECES];
 };
 
+// draw
+void color_init();
+void draw_board(struct BoardState board);
+
 #endif
 
