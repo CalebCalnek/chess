@@ -1,0 +1,34 @@
+#ifndef CHESS_H
+#define CHESS_H
+
+#define BOARD_SIZE 8
+#define MAX_PIECES 32
+
+enum Color {
+	WHITE,
+	BLACK
+};
+
+enum PieceType {
+	PAWN,
+	ROOK,
+	KNIGHT,
+	BISHOP,
+	QUEEN,
+	KING
+};
+
+struct Piece {
+	enum Color color;
+	enum PieceType type;
+};
+
+struct BoardState {
+	enum Color player_turn;
+	int turn_count;
+	struct Piece *board_matrix[BOARD_SIZE][BOARD_SIZE];
+	struct Piece *piece_list[MAX_PIECES];
+};
+
+#endif
+
