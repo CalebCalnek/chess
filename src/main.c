@@ -1,22 +1,25 @@
 #include <locale.h>
 #include <ncurses.h>
+#include <stdlib.h>
 #include "chess.h"
 
-void init(struct BoardState board)
+void init(struct BoardState *board)
 {
 	setlocale(LC_ALL, "");
-	initscr();
-	curs_set(0);
-	color_init();
+	board_init(board);
+	drawing_init();
 	return;
 }
 
-void terminate()
+void terminate(struct BoardState *board)
 {
+	board_terminate(board);
+	free(board);
 	endwin();
+	return;
 }
 
-void draw(struct BoardState board)
+void draw(struct BoardState *board)
 {
 	erase();
 	draw_board(board);
@@ -26,7 +29,8 @@ void draw(struct BoardState board)
 
 int main()
 {
-	struct BoardState board = { 0 };
+	struct BoardState *board =
+		(struct BoardState *) malloc(sizeof(struct BoardState));
 
 	init(board);
 
@@ -36,7 +40,7 @@ int main()
 		if (ch == 'q') break;
 	}
 
-	terminate();
+	terminate(board);
 	return 0;
 }
 

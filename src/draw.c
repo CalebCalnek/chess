@@ -11,7 +11,14 @@ void color_init()
 	init_pair(WHITE+1, COLOR_BLACK, COLOR_WHITE);
 }
 
-void draw_square(struct BoardState board, int i, int j, int color)
+void drawing_init()
+{
+	initscr();
+	curs_set(0);
+	color_init();
+}
+
+void draw_square(struct BoardState *board, int i, int j, int color)
 {
 	attron(COLOR_PAIR(color));
 	for (int y = 0; y < SQUARE_SIZE; y++) {
@@ -26,7 +33,43 @@ void draw_square(struct BoardState board, int i, int j, int color)
 	attroff(COLOR_PAIR(color));
 }
 
-void draw_board(struct BoardState board)
+void piece_type_to_string(struct Piece piece, char *buffer)
+{
+	size_t size = sizeof("♟");
+	switch (piece.type) {
+	case PAWN:
+		snprintf(buffer, size, "%s", "♟");
+	case ROOK:
+		snprintf(buffer, size, "%s", "♜");
+	case KNIGHT:
+		snprintf(buffer, size, "%s", "♞");
+	case BISHOP:
+		snprintf(buffer, size, "%s", "♝");
+	case QUEEN:
+		snprintf(buffer, size, "%s", "♛");
+	case KING:
+		snprintf(buffer, size, "%s", "♚");
+	default:
+		break;
+	}
+	return;
+}
+
+void draw_piece(struct BoardState *board, int i, int j)
+{
+	struct Piece *piece = board->board_matrix[i][j];
+	if (piece == NULL) return;
+	char piece_string[sizeof("♟")];
+	piece_type_to_string(*piece, piece_string);
+	int mid = SQUARE_SIZE * SUBSQUARE_SIZE / 2;
+	mvaddstr(
+		i * SQUARE_SIZE + mid - 2,
+		(j * SQUARE_SIZE) * SUBSQUARE_SIZE + mid - 1,
+		piece_string
+	);
+}
+
+void draw_board(struct BoardState *board)
 {
 	for (int i = 0; i < BOARD_SIZE; i++) {
 		for (int j = 0; j < BOARD_SIZE; j++) {
@@ -37,6 +80,7 @@ void draw_board(struct BoardState board)
 				color = (j % 2 == 1 ? BLACK : WHITE) + 1;
 			}
 			draw_square(board, i, j, color);
+			draw_piece(board, i, j);
 		}
 	}
 }
