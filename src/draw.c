@@ -39,16 +39,22 @@ void piece_type_to_string(struct Piece piece, char *buffer)
 	switch (piece.type) {
 	case PAWN:
 		snprintf(buffer, size, "%s", "♟");
+		break;
 	case ROOK:
 		snprintf(buffer, size, "%s", "♜");
+		break;
 	case KNIGHT:
 		snprintf(buffer, size, "%s", "♞");
+		break;
 	case BISHOP:
 		snprintf(buffer, size, "%s", "♝");
+		break;
 	case QUEEN:
 		snprintf(buffer, size, "%s", "♛");
+		break;
 	case KING:
 		snprintf(buffer, size, "%s", "♚");
+		break;
 	default:
 		break;
 	}
