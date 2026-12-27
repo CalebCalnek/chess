@@ -11,6 +11,8 @@ void board_init(struct BoardState *board)
 			struct Piece *piece = (struct Piece *) malloc(sizeof(struct Piece));
 			piece->color = WHITE;
 			piece->type = PAWN;
+			piece->row = i;
+			piece->column = j;
 			board->board_matrix[i][j] = piece;
 		}
 	}

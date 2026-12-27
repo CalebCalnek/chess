@@ -21,6 +21,7 @@ enum PieceType {
 struct Piece {
 	enum Color color;
 	enum PieceType type;
+	int row, column;
 };
 
 struct BoardState {

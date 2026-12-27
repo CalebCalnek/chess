@@ -18,8 +18,57 @@ void drawing_init()
 	color_init();
 }
 
-void draw_square(struct BoardState *board, int i, int j, int color)
+int square_to_color_pair(int i, int j)
 {
+	if (i % 2 == 1) {
+		return (j % 2 == 0 ? BLACK : WHITE) + 1;
+	} else {
+		return (j % 2 == 1 ? BLACK : WHITE) + 1;
+	}
+}
+
+void piece_type_to_string(struct Piece piece, char *buffer)
+{
+	int color_pair = square_to_color_pair(piece.row, piece.column);
+	size_t size = sizeof("♟");
+	bool solid_flag =
+		(color_pair == BLACK+1 && piece.color == WHITE) ||
+		(color_pair == WHITE+1 && piece.color == BLACK);
+	char *piece_string;
+	switch (piece.type) {
+	case PAWN:
+		piece_string = solid_flag ? "♟" : "♙";
+		snprintf(buffer, size, "%s", piece_string);
+		break;
+	case ROOK:
+		piece_string = solid_flag ? "♜" : "♖";
+		snprintf(buffer, size, "%s", piece_string);
+		break;
+	case KNIGHT:
+		piece_string = solid_flag ? "♞" : "♘";
+		snprintf(buffer, size, "%s", piece_string);
+		break;
+	case BISHOP:
+		piece_string = solid_flag ? "♝" : "♗";
+		snprintf(buffer, size, "%s", piece_string);
+		break;
+	case QUEEN:
+		piece_string = solid_flag ? "♛" : "♕";
+		snprintf(buffer, size, "%s", piece_string);
+		break;
+	case KING:
+		piece_string = solid_flag ? "♚" : "♔";
+		snprintf(buffer, size, "%s", piece_string);
+		break;
+	default:
+		break;
+	}
+	return;
+}
+
+void draw_square(struct BoardState *board, int i, int j)
+{
+	int color = square_to_color_pair(i, j);
 	attron(COLOR_PAIR(color));
 	for (int y = 0; y < SQUARE_SIZE; y++) {
 		for (int x = 0; x < SQUARE_SIZE; x++) {
@@ -33,34 +82,6 @@ void draw_square(struct BoardState *board, int i, int j, int color)
 	attroff(COLOR_PAIR(color));
 }
 
-void piece_type_to_string(struct Piece piece, char *buffer)
-{
-	size_t size = sizeof("♟");
-	switch (piece.type) {
-	case PAWN:
-		snprintf(buffer, size, "%s", "♟");
-		break;
-	case ROOK:
-		snprintf(buffer, size, "%s", "♜");
-		break;
-	case KNIGHT:
-		snprintf(buffer, size, "%s", "♞");
-		break;
-	case BISHOP:
-		snprintf(buffer, size, "%s", "♝");
-		break;
-	case QUEEN:
-		snprintf(buffer, size, "%s", "♛");
-		break;
-	case KING:
-		snprintf(buffer, size, "%s", "♚");
-		break;
-	default:
-		break;
-	}
-	return;
-}
-
 void draw_piece(struct BoardState *board, int i, int j)
 {
 	struct Piece *piece = board->board_matrix[i][j];
@@ -68,24 +89,21 @@ void draw_piece(struct BoardState *board, int i, int j)
 	char piece_string[sizeof("♟")];
 	piece_type_to_string(*piece, piece_string);
 	int mid = SQUARE_SIZE * SUBSQUARE_SIZE / 2;
+	int color = square_to_color_pair(i, j);
+	attron(COLOR_PAIR(color));
 	mvaddstr(
 		i * SQUARE_SIZE + mid - 2,
 		(j * SQUARE_SIZE) * SUBSQUARE_SIZE + mid - 1,
 		piece_string
 	);
+	attroff(COLOR_PAIR(color));
 }
 
 void draw_board(struct BoardState *board)
 {
 	for (int i = 0; i < BOARD_SIZE; i++) {
 		for (int j = 0; j < BOARD_SIZE; j++) {
-			int color;
-			if (i % 2 == 1) {
-				color = (j % 2 == 0 ? BLACK : WHITE) + 1;
-			} else {
-				color = (j % 2 == 1 ? BLACK : WHITE) + 1;
-			}
-			draw_square(board, i, j, color);
+			draw_square(board, i, j);
 			draw_piece(board, i, j);
 		}
 	}
