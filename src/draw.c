@@ -21,6 +21,11 @@ void drawing_init()
 	color_init();
 }
 
+void drawing_terminate()
+{
+	endwin();
+}
+
 int square_to_color_pair(int i, int j)
 {
 	if (i % 2 == 1) {
@@ -138,5 +143,17 @@ void draw_board(struct BoardState *board)
 			draw_piece(board, i, j);
 		}
 	}
+}
+
+void draw_begin()
+{
+	erase();
+	return;
+}
+
+void draw_end()
+{
+	refresh();
+	return;
 }
 

@@ -1,5 +1,4 @@
 #include <locale.h>
-#include <ncurses.h>
 #include <stdlib.h>
 #include "chess.h"
 
@@ -14,17 +13,16 @@ void init(struct BoardState *board)
 
 void terminate(struct BoardState *board)
 {
-	board_terminate(board);
-	free(board);
-	endwin();
+	board_terminate(&board);
+	drawing_terminate();
 	return;
 }
 
 void draw(struct BoardState *board)
 {
-	erase();
+	draw_begin();
 	draw_board(board);
-	refresh();
+	draw_end();
 	return;
 }
 

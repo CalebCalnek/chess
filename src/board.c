@@ -40,17 +40,19 @@ void board_init(struct BoardState *board)
 	}
 }
 
-void board_terminate(struct BoardState *board)
+void board_terminate(struct BoardState **board)
 {
 	for (int i = 0; i < BOARD_SIZE; i++) {
 		for (int j = 0; j < BOARD_SIZE; j++) {
-			struct Piece **piece = &board->board_matrix[i][j];
+			struct Piece **piece = &(*board)->board_matrix[i][j];
 			if (*piece != NULL) {
 				free(*piece);
 				*piece = NULL;
 			}
 		}
 	}
+	free(*board);
+	*board = NULL;
 }
 
 char row_to_rank_label(int row)

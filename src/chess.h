@@ -33,14 +33,16 @@ struct BoardState {
 
 // board
 void board_init(struct BoardState *board);
-void board_terminate(struct BoardState *board);
+void board_terminate(struct BoardState **board);
 char row_to_rank_label(int row);
 char col_to_file_label(int col);
 
 // draw
 void drawing_init();
-void color_init();
+void drawing_terminate();
 void draw_board(struct BoardState *board);
+void draw_begin();
+void draw_end();
 
 // input
 void input_init();
