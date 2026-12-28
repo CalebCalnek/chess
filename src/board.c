@@ -53,3 +53,15 @@ void board_terminate(struct BoardState *board)
 	}
 }
 
+char row_to_rank_label(int row)
+{
+	char rank_label = '0' + BOARD_SIZE - row;
+	return rank_label;
+}
+
+char col_to_file_label(int col)
+{
+	char file_label = 'a' + col;
+	return file_label;
+}
+
