@@ -32,7 +32,7 @@ struct BoardState {
 };
 
 // board
-void board_init(struct BoardState *board);
+void board_init(struct BoardState **board);
 void board_terminate(struct BoardState **board);
 char row_to_rank_label(int row);
 char col_to_file_label(int col);

@@ -1,8 +1,7 @@
 #include <locale.h>
-#include <stdlib.h>
 #include "chess.h"
 
-void init(struct BoardState *board)
+void init(struct BoardState **board)
 {
 	setlocale(LC_ALL, "");
 	board_init(board);
@@ -11,9 +10,9 @@ void init(struct BoardState *board)
 	return;
 }
 
-void terminate(struct BoardState *board)
+void terminate(struct BoardState **board)
 {
-	board_terminate(&board);
+	board_terminate(board);
 	drawing_terminate();
 	return;
 }
@@ -28,10 +27,9 @@ void draw(struct BoardState *board)
 
 int main()
 {
-	struct BoardState *board =
-		(struct BoardState *) malloc(sizeof(struct BoardState));
+	struct BoardState *board;
 
-	init(board);
+	init(&board);
 
 	while (1) {
 		draw(board);
@@ -41,7 +39,7 @@ int main()
 		}
 	}
 
-	terminate(board);
+	terminate(&board);
 	return 0;
 }
 
