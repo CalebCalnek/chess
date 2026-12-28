@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -g -I. -std=c99 -pedantic
-LDFLAGS = -lncursesw
+LDFLAGS = -lncursesw -lreadline
 
 SRC = $(wildcard src/*.c)
 OBJ = $(SRC:src/%.c=build/%.o)

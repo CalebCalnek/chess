@@ -42,5 +42,9 @@ void drawing_init();
 void color_init();
 void draw_board(struct BoardState *board);
 
+// input
+void input_init();
+int input_await();
+
 #endif
 

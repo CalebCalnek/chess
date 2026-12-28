@@ -8,6 +8,7 @@ void init(struct BoardState *board)
 	setlocale(LC_ALL, "");
 	board_init(board);
 	drawing_init();
+	input_init();
 	return;
 }
 
@@ -36,8 +37,10 @@ int main()
 
 	while (1) {
 		draw(board);
-		int ch = getch();
-		if (ch == 'q') break;
+		int continue_flag = input_await();
+		if (!continue_flag) {
+			break;
+		}
 	}
 
 	terminate(board);
